@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script type="text/javascript" src="My35.js"> </script>
+    <style type "text/CSS" src="Mysheet.css"></style>
+
+  <meta charset="UTF-8">
+  <title>Unique JS Calculator</title>
+  <style>
+    
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <div id="display" class="display">0</div>
+    <div class="buttons">
+      <button onclick="append('7')">7</button>
+      <button onclick="append('8')">8</button>
+      <button onclick="append('9')">9</button>
+      <button class="op" onclick="append('+')">+</button>
+      <button onclick="append('4')">4</button>
+      <button onclick="append('5')">5</button>
+      <button onclick="append('6')">6</button>
+      <button class="op" onclick="append('-')">-</button>
+      <button onclick="append('1')">1</button>
+      <button onclick="append('2')">2</button>
+      <button onclick="append('3')">3</button>
+      <button></button>
+      <button class="clear" onclick="clearDisplay()">C</button>
+      <button onclick="append('0')">0</button>
+      <button class="equals" onclick="evaluateInput()">=</button>
+      <button class="op" onclick="append('/')">/</button>
+    </div>
+  </div>
+  <script>
+    let input = "";
+    const display = document.getElementById('display');
+
+    function append(val) {
+      if (input.length === 0 && "/*+".includes(val)) return; // Prevent starting with operator
+      input += val;
+      display.textContent = input;
+    }
+
+    function clearDisplay() {
+      input = "";
+      display.textContent = "0";
+    }
+
+    // Unique evaluation function: parses and computes left-to-right, no operator precedence!
+    function evaluateInput() {
+      if (!input) return;
+      try {
+        let tokens = input.match(/\d+|\+|\-|\/|\*/g);
+        if (!tokens) throw "Invalid input";
+        let result = parseInt(tokens[0], 10);
+        for (let i = 1; i < tokens.length; i += 2) {
+          let op = tokens[i];
+          let num = parseInt(tokens[i+1], 10);
+          if (isNaN(num)) throw "Invalid number";
+          switch(op) {
+            case '+': result += num; break;
+            case '-': result -= num; break;
+            case '*': result *= num; break;
+            case '/': result /= num; break;
+            default: throw "Unknown operator";
+          }
+        }
+        display.textContent = result;
+        input = "" + result;
+      } catch (e) {
+        display.textContent = "Error";
+        input = "";
+      }
+    }
+  </script>
+</body>
+</html>
